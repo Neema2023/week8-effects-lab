@@ -124,6 +124,7 @@ export default function Day4Page() {
             <Link to="/day-2" className="text-sm font-semibold text-gray-600 hover:text-green-600 px-3 py-1.5">Day 2</Link>
             <Link to="/day-3" className="text-sm font-semibold text-gray-600 hover:text-green-600 px-3 py-1.5">Day 3</Link>
             <span className="text-sm font-bold text-green-700 bg-green-50 px-3 py-1.5 rounded-full">Day 4</span>
+            <Link to="/day-5" className="text-sm font-semibold text-gray-600 hover:text-green-600 px-3 py-1.5">Day 5</Link>
           </div>
         </div>
       </nav>

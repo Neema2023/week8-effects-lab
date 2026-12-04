@@ -1,59 +1,70 @@
-## Week 8 - Day 3: Custom Hooks Toolkit
+## Week 8 - Day 5: Rendering & Re-rendering Behaviour (Render Detective)
 
 ### What I Built
-Eight reusable custom hooks in `src/hooks/`:
+A **Contacts** dashboard (Render Detective) demonstrating render behaviour:
+- **Search** by name (case-insensitive)
+- **Favorites only** toggle
+- **Save / unsave** (immutable update)
+- **Dark mode** (theme) toggle
+- **Empty state** when no results match
+- Console logs reveal which components re-render
 
-1. **`useToggle`** — boolean state with a toggle function.
-2. **`useLocalStorage`** — persistent state backed by `localStorage` (with JSON serialization).
-3. **`useDebounce`** — delays a value until the user stops typing.
-4. **`useWindowSize`** — tracks the viewport with a resize listener.
-5. **`useOnlineStatus`** — subscribes to online/offline events via `useSyncExternalStore`.
-6. **`useDocumentTitle`** — sets the browser tab title.
-7. **`useKeyPress`** — detects whether a key is currently held.
-8. **`useClickOutside`** — fires a callback when clicking outside a ref'd element.
-
-Each hook lives in its own file in `src/hooks/`, with a named export.
+### Structure
+- `src/data/contacts.js` — starting data
+- `src/components/day5/ContactCard.jsx` — `memo`-wrapped row
+- `src/components/day5/ContactList.jsx` — renders cards with stable `key={id}`
+- `src/pages/Day5Page.jsx` — owns state, uses `useMemo` + `useCallback`
 
 ### Self-Check Answers
 
-1. **What is a custom Hook vs a component?**
-   A custom Hook is a function that starts with `use` and reuses stateful logic; a component returns JSX to describe the UI.
+1. **What does React calculate during render?**
+   It calls component functions and evaluates their JSX to determine what the UI should look like.
 
-2. **Why does the name start with `use`?**
-   React's convention — it enables lint rules and human readers to recognise that Hooks must follow the Rules of Hooks (called at the top level, not inside conditions).
+2. **What happens during commit? Must every render change the DOM?**
+   React applies only the necessary changes to the real DOM. A render can result in **zero** DOM changes if the output is identical.
 
-3. **Can you call `useToggle` inside a click handler?**
-   No. Hooks must be called at the top level of a component or another custom Hook — not inside events, loops, or conditions.
+3. **Name three re-render paths (after mount).**
+   Own state change · Parent re-render · Consumed context value change.
 
-4. **Do two components calling `useToggle()` share state?**
-   No. Each component call owns its own `useState` instance — only the *logic* is shared.
+4. **Why does changing `ref.current` not update a visible count?**
+   Refs persist values between renders but do **not** request a re-render — no commit, no UI update.
 
-5. **When is a normal helper better?**
-   When the function only performs a pure calculation and does not need state or effects.
+5. **Why does a child normally render when its parent renders?**
+   React evaluates the entire subtree to make sure every component reflects the latest props/state.
 
-6. **Why `JSON.stringify` / `JSON.parse` in `useLocalStorage`?**
-   `localStorage` only stores strings. `stringify` turns arrays/objects/booleans into a JSON string; `parse` turns the string back into the original value.
+6. **How does moving a counter's state into `Counter` reduce work?**
+   Only `Counter` re-renders on click; the parent and unrelated siblings are skipped.
 
-7. **Why does `useDebounce` return cleanup?**
-   To `clearTimeout` on the previous value when a new one arrives — otherwise an older timer could overwrite a newer value.
+7. **What happens when a component's key changes?**
+   React unmounts the old instance and mounts a new one — state resets.
 
-8. **What happens when the window is resized in `useWindowSize`?**
-   The `resize` event fires, `update()` runs, state updates, and the component re-renders with the new width/height.
+8. **Why can index keys cause problems in reordered lists?**
+   Indexes no longer point to the same item after insert/remove/reorder — React mixes identities and internal state.
 
-9. **Why does `useOnlineStatus` use a subscription?**
-   `navigator.onLine` is outside React. `useSyncExternalStore` subscribes to browser `online`/`offline` events and gives React a snapshot when it changes.
+9. **Why does `Object.is({}, {})` return `false`?**
+   Each `{}` creates a new object reference — referential equality fails.
 
-10. **Purpose of `[title]` in `useDocumentTitle`?**
-    It re-runs the effect whenever `title` changes, updating `document.title`.
+10. **What does `memo` do, and when can it fail to skip a render?**
+    `memo` skips a re-render when props are shallowly equal. It **fails** when:
+    - The child’s own state changes
+    - A context it consumes changes
+    - A parent passes a new reference (e.g. a new object/function) as a prop
 
-11. **What should `useKeyPress` do when a key is released?**
-    Set `pressed` to `false` via the `keyup` handler (and `blur` to avoid stuck keys when the tab loses focus).
+11. **Main difference between `useMemo` and `useCallback`?**
+    `useMemo` caches a **calculated value**. `useCallback` caches a **function identity**.
 
-12. **How does `useClickOutside` know a click is outside?**
-    `!node.contains(event.target)` — the ref'd element does not contain the click target.
+12. **Does installing React 19 automatically enable React Compiler?**
+    No. React Compiler is a separate build-time tool that must be installed and configured.
 
-13. **Good reason to return an object instead of an array?**
-    When there are several named values/functions and order shouldn't matter (`{ width, height }`).
+13. **Which tool should you use before spending time on optimization?**
+    **React DevTools Profiler** — measure the actual interaction and compare timings.
 
-14. **Why does hook logic reuse not share state?**
-    Each hook call is its own React state instance; the shared code is the *behaviour*, not the *data*.
+14. **Why can unchanged `ContactCard` objects skip a render in Render Detective?**
+    Only the toggled contact receives a new object (via spread), and `toggleFavorite` is wrapped in `useCallback` with `[]` deps — so other cards’ `props` are referentially unchanged and `memo` skips them.
+
+### Observed in the Console
+- **Theme toggle** → `App rendered`, `ContactList rendered`, but **no** new `ContactCard` logs
+- **Search** → `App rendered`, visible list changes
+- **Save a favorite** → only that contact’s `ContactCard` logs
+- **Favorites only on** → filtered list re-renders
+- **StrictMode** in development → some logs appear twice (expected)
