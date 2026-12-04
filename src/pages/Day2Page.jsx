@@ -55,6 +55,7 @@ export default function Day2Page() {
   <Link to="/day-2" className="text-sm font-semibold text-gray-600 hover:text-green-600 px-3 py-1.5">Day 2</Link>
   <Link to="/day-3" className="text-sm font-semibold text-gray-600 hover:text-green-600 px-3 py-1.5">Day 3</Link>
   <Link to="/day-4" className="text-sm font-semibold text-gray-600 hover:text-green-600 px-3 py-1.5">Day 4</Link>
+  <Link to="/day-5" className="text-sm font-semibold text-gray-600 hover:text-green-600 px-3 py-1.5">Day 5</Link>
 </div>
         </div>
       </nav>
