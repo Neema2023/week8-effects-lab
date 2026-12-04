@@ -5,8 +5,10 @@ import SavedNote from '../components/day1/SavedNote';
 import LiveClock from '../components/day1/LiveClock';
 import WindowWidth from '../components/day1/WindowWidth';
 
-/* Reusable card */
-function Card({ title, description, action, children }) {
+
+  // REUSABLE CARD
+  
+function EffectCard({ tag, title, subtitle, children, note }) {
   return (
     <section className="bg-white rounded-2xl border border-gray-200 p-6">
       <div className="flex items-start justify-between gap-4 mb-4">
@@ -21,6 +23,9 @@ function Card({ title, description, action, children }) {
   );
 }
 
+
+  //  PAGE
+  
 export default function Day1Page() {
   const [showClock, setShowClock] = useState(true);
 
