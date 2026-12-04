@@ -43,10 +43,6 @@ function Toggle({ checked, onChange, label }) {
 export default function Day3Page() {
   useDocumentTitle('Dashboard — Effects Lab');
 
-  /* ------------------------------------------------------------
-     STATE for each feature (hooks used under the hood)
-     ------------------------------------------------------------ */
-
   // useToggle — 3 independent toggles
   const [emailNotifs, toggleEmail] = useToggle(true);
   const [pushNotifs, togglePush] = useToggle(false);
@@ -70,7 +66,7 @@ export default function Day3Page() {
   const online = useOnlineStatus();
 
   // useKeyPress
-  const searchFocus = useKeyPress('/'); // press "/" to focus search
+  const searchFocus = useKeyPress('/');
 
   // useClickOutside — user menu
   const [menuOpen, setMenuOpen] = useState(false);
@@ -83,7 +79,7 @@ export default function Day3Page() {
          TOP BAR
          ------------------------------------------------------------ */}
       <header className="bg-white border-b border-gray-200 sticky top-0 z-40">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between flex-wrap gap-2">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg bg-green-600 flex items-center justify-center text-white font-extrabold text-sm">
               A
@@ -105,8 +101,11 @@ export default function Day3Page() {
               {online ? 'Connected' : 'Offline'}
             </span>
 
+            {/* Day navigation */}
             <Link to="/" className="text-sm font-semibold text-gray-600 hover:text-green-600 px-3 py-1.5">Day 1</Link>
             <Link to="/day-2" className="text-sm font-semibold text-gray-600 hover:text-green-600 px-3 py-1.5">Day 2</Link>
+            <span className="text-sm font-bold text-green-700 bg-green-50 px-3 py-1.5 rounded-full">Day 3</span>
+            <Link to="/day-4" className="text-sm font-semibold text-gray-600 hover:text-green-600 px-3 py-1.5">Day 4</Link>
 
             {/* User menu (uses useClickOutside) */}
             <div className="relative" ref={menuRef}>
@@ -140,7 +139,6 @@ export default function Day3Page() {
          MAIN LAYOUT
          ------------------------------------------------------------ */}
       <main className="max-w-6xl mx-auto px-6 py-10">
-        {/* Page header */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-3xl font-extrabold text-gray-900">Dashboard</h1>
@@ -155,11 +153,9 @@ export default function Day3Page() {
           </div>
         </div>
 
-        {/* GRID */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* LEFT COLUMN */}
           <div className="lg:col-span-2 space-y-6">
-            {/* Quick search */}
             <Panel
               title="Quick search"
               description={`Press "/" to focus · ${filtered.length} result${filtered.length === 1 ? '' : 's'}`}
@@ -185,7 +181,6 @@ export default function Day3Page() {
               </ul>
             </Panel>
 
-            {/* Profile */}
             <Panel title="Your profile" description="These fields save automatically.">
               <div className="space-y-4">
                 <div>
@@ -211,7 +206,6 @@ export default function Day3Page() {
               </div>
             </Panel>
 
-            {/* Notifications */}
             <Panel title="Notifications">
               <ul className="divide-y divide-gray-100">
                 {[
@@ -233,7 +227,6 @@ export default function Day3Page() {
 
           {/* RIGHT COLUMN */}
           <div className="space-y-6">
-            {/* Keyboard shortcut */}
             <Panel title="Keyboard" description="Hold Shift to highlight">
               <div className={`rounded-xl p-4 text-center transition ${useKeyPress('Shift') ? 'bg-green-50 ring-2 ring-green-400' : 'bg-gray-50'}`}>
                 <p className="text-3xl font-extrabold text-gray-900">⇧ Shift</p>
@@ -241,7 +234,6 @@ export default function Day3Page() {
               </div>
             </Panel>
 
-            {/* Status overview (uses toggles + dark preview) */}
             <Panel title="Status">
               <ul className="space-y-3 text-sm">
                 <li className="flex justify-between">
@@ -263,7 +255,6 @@ export default function Day3Page() {
               </ul>
             </Panel>
 
-            {/* Recent activity (uses dark preview + toggle) */}
             <div className={`rounded-2xl border p-6 transition ${darkPreview ? 'bg-gray-900 border-gray-800 text-white' : 'bg-white border-gray-200'}`}>
               <h2 className={`text-lg font-bold ${darkPreview ? 'text-white' : 'text-gray-900'}`}>Recent activity</h2>
               <ul className="mt-3 space-y-2 text-sm">

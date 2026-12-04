@@ -5,10 +5,8 @@ import SavedNote from '../components/day1/SavedNote';
 import LiveClock from '../components/day1/LiveClock';
 import WindowWidth from '../components/day1/WindowWidth';
 
-
-  // REUSABLE CARD
-  
-function EffectCard({ tag, title, subtitle, children, note }) {
+/* Reusable card */
+function Card({ title, description, action, children }) {
   return (
     <section className="bg-white rounded-2xl border border-gray-200 p-6">
       <div className="flex items-start justify-between gap-4 mb-4">
@@ -23,9 +21,6 @@ function EffectCard({ tag, title, subtitle, children, note }) {
   );
 }
 
-
-  //  PAGE
-  
 export default function Day1Page() {
   const [showClock, setShowClock] = useState(true);
 
@@ -44,10 +39,11 @@ export default function Day1Page() {
             </span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-sm font-bold text-green-700 bg-green-50 px-3 py-1.5 rounded-full">Day 1</span>
-            <Link to="/day-2" className="text-sm font-semibold text-gray-600 hover:text-green-600 px-3 py-1.5">Day 2</Link>
-            <Link to="/day-3" className="text-sm font-semibold text-gray-600 hover:text-green-600 px-3 py-1.5">Day 3</Link>
-          </div>
+  <span className="text-sm font-bold text-green-700 bg-green-50 px-3 py-1.5 rounded-full">Day 1</span>
+  <Link to="/day-2" className="text-sm font-semibold text-gray-600 hover:text-green-600 px-3 py-1.5">Day 2</Link>
+  <Link to="/day-3" className="text-sm font-semibold text-gray-600 hover:text-green-600 px-3 py-1.5">Day 3</Link>
+  <Link to="/day-4" className="text-sm font-semibold text-gray-600 hover:text-green-600 px-3 py-1.5">Day 4</Link>
+</div>
         </div>
       </nav>
 
