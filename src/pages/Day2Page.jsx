@@ -51,10 +51,11 @@ export default function Day2Page() {
             </span>
           </div>
           <div className="flex items-center gap-2">
-            <Link to="/" className="text-sm font-semibold text-gray-600 hover:text-green-600 px-3 py-1.5">Day 1</Link>
-            <span className="text-sm font-bold text-green-700 bg-green-50 px-3 py-1.5 rounded-full">Day 2</span>
-            <Link to="/day-3" className="text-sm font-semibold text-gray-600 hover:text-green-600 px-3 py-1.5">Day 3</Link>
-          </div>
+  <span className="text-sm font-bold text-green-700 bg-green-50 px-3 py-1.5 rounded-full">Day 1</span>
+  <Link to="/day-2" className="text-sm font-semibold text-gray-600 hover:text-green-600 px-3 py-1.5">Day 2</Link>
+  <Link to="/day-3" className="text-sm font-semibold text-gray-600 hover:text-green-600 px-3 py-1.5">Day 3</Link>
+  <Link to="/day-4" className="text-sm font-semibold text-gray-600 hover:text-green-600 px-3 py-1.5">Day 4</Link>
+</div>
         </div>
       </nav>
 
