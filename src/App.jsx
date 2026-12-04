@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Day1Page from './pages/Day1Page';
 import Day2Page from './pages/Day2Page';
+import Day3Page from './pages/Day3Page';
 
 export default function App() {
   return (
@@ -8,6 +9,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Day1Page />} />
         <Route path="/day-2" element={<Day2Page />} />
+          <Route path="/day-3" element={<Day3Page />} />
       </Routes>
     </BrowserRouter>
   );
